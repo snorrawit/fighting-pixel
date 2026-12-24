@@ -1098,7 +1098,7 @@ async function saves(first){
   if(first&&!slots.length&&!(S&&!meta))return create(0);
   show('<p>เซฟของ '+esc(ses.name)+'</p>'+[0,1,2].map(i=>{
     const s=slots.find(s=>s.slot==i);
-    return s?`<div class="row"><button class="g on" data-play="${i}">${i+1}. ${esc(s.data.name)} เลเวล ${+s.data.lv}</button><button data-del="${i}">ลบ</button></div>`
+    return s?`<div class="row"><button class="g on" data-play="${i}">${i+1}. ${esc(s.data.name)} เลเวล ${+s.data.lv} <small>${CL[s.data.look?.cls]?.[0]||''}</small></button><button data-del="${i}">ลบ</button></div>`
     :`<button data-new="${i}">ช่อง ${i+1} ว่าง สร้างตัวละคร</button>`+(S&&!meta?`<button data-imp="${i}">ย้ายตัวละครเดิม (${esc(S.name)}) มาช่อง ${i+1}</button>`:'');
   }).join('')+'<button id="out">ออกจากระบบ</button>');
   box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(+b.dataset.play));
@@ -1667,6 +1667,7 @@ const oR=open;open=k=>{oR(k);if(k!='lv')return;const b=document.createElement('b
 <style>
 .rk{display:flex;gap:10px;align-items:center;padding:8px 10px;margin:5px 0;border:2px solid #ffffff30;border-radius:10px}
 .rk b:first-child{width:28px;text-align:center}.rk span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk small{display:block;font-size:12px;opacity:.75}
 .rk.top{border-color:#ffd23f;background:#ffd23f22}.rk.mine{box-shadow:inset 0 0 12px #6cd8ff}
 </style>
 <script>
@@ -1676,8 +1677,8 @@ const oRank=open;open=k=>{if(k!='rank')return oRank(k);cur=k;
   const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
   const show=(rows,note)=>{const box=$('#rkl');if(!box)return;
     rows.sort((a,b)=>b.lv-a.lv||(a.max_at||Infinity)-(b.max_at||Infinity));
-    box.innerHTML=(note?`<p><small>${note}</small></p>`:'')+rows.map((r,i)=>`<div class="rk${i<3?' top':''}${(r.me===undefined?r.name==S.name:r.me)?' mine':''}"><b>${['🥇','🥈','🥉'][i]||i+1}</b><span>${esc(r.name)}</span><b>Lv.${+r.lv}${r.lv>=MAXLV?' MAX':''}</b></div>`).join('')};
-  const own=()=>show([{name:S.name,lv:S.lv,max_at:S.maxAt}],'อันดับออนไลน์ยังใช้ไม่ได้ ตอนนี้แสดงเฉพาะตัวคุณ');
+    box.innerHTML=(note?`<p><small>${note}</small></p>`:'')+rows.map((r,i)=>`<div class="rk${i<3?' top':''}${(r.me===undefined?r.name==S.name:r.me)?' mine':''}"><b>${['🥇','🥈','🥉'][i]||i+1}</b><span>${esc(r.name)}<small>${CL[r.cls||((r.me===undefined?r.name==S.name:r.me)?S.look.cls:'')]?.[0]||'-'}</small></span><b>Lv.${+r.lv}${r.lv>=MAXLV?' MAX':''}</b></div>`).join('')};
+  const own=()=>show([{name:S.name,cls:S.look.cls,lv:S.lv,max_at:S.maxAt}],'อันดับออนไลน์ยังใช้ไม่ได้ ตอนนี้แสดงเฉพาะตัวคุณ');
   const C=window.CLOUD;if(!C||!C.ses)return own();
   C.sync().then(()=>C.rpc('leaderboard',{p_token:C.ses.token})).then(r=>show(r||[])).catch(own);
 };
