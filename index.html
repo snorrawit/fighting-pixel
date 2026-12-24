@@ -876,8 +876,8 @@ const pot=$('#pot').onpointerdown;$('#pot').onpointerdown=e=>{if(!busy())pot(e)}
 <script>
 /* ===== สมาชิก + เซฟ 3 ช่อง (Supabase) ===== */
 (()=>{
-const SB_URL='';  // https://xxxx.supabase.co
-const SB_KEY='';  // publishable / anon key เท่านั้น
+const SB_URL='https://crwpkqwxgkduzmriewot.supabase.co';  // https://xxxx.supabase.co
+const SB_KEY='sb_publishable_eB8x76o-l4XKFiLvGaLDYg_6ySobQQj';  // publishable / anon key เท่านั้น
 const L=localStorage,T=sessionStorage;
 const read=(st,k)=>{try{return JSON.parse(st.getItem(k))}catch(e){return null}};
 const write=(st,k,v)=>{try{v==null?st.removeItem(k):st.setItem(k,JSON.stringify(v))}catch(e){}};
