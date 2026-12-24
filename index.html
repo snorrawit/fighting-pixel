@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Fighting Pixel</title>
 <meta name="claude:search" content="Thai 2.5D pixel loot-farming RPG. Name and dress a character, pick mage, swordsman or archer, warp to farm zones, fight monsters, craft and roll weapons.">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
@@ -37,6 +37,19 @@ button.on{background:var(--gold);color:#2a2440}button:disabled{opacity:.4}
  #make .row{margin:3px auto}#make button,#make input{padding:4px 8px}
 }
 </style>
+<style>
+/* กันซูม */
+*{touch-action:pan-x pan-y}
+input:not([type=checkbox]):not([type=range]),textarea,select{font-size:16px!important}
+button:disabled{pointer-events:none}
+</style>
+<script>
+function typing(){const e=document.activeElement;return !!e&&e.matches('textarea,input:not([type=checkbox]):not([type=range]):not([type=button])')}
+for(const t of['gesturestart','gesturechange','dblclick'])document.addEventListener(t,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+// ปิดคีย์บอร์ดแล้วดึงหน้าจอกลับที่เดิม
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!typing()){scrollTo(0,0);dispatchEvent(new Event('resize'))}},100));
+</script>
 </head><body><script>
 /* ===== ภาษา EN / TH ===== */
 (()=>{
@@ -454,7 +467,7 @@ const setDev=d=>{dev=d;try{localStorage.setItem('dev',d)}catch(e){}
 document.body.classList.remove('phone','tablet','pc');document.body.classList.add(d);document.body.classList.add('ls');
 row.innerHTML=[['phone','โทรศัพท์'],['tablet','แท็บเล็ต'],['pc','คอมพิวเตอร์']].map(([k,n])=>`<button data-d="${k}" class="${k==d?'on':''}">${n}</button>`).join('');
 layout()};
-const layout=()=>{document.body.classList.toggle('ls',innerWidth>=innerHeight);check();if(!$('#game').hidden)fit()};
+let lw=0;const layout=()=>{if(typing()&&innerWidth==lw)return;lw=innerWidth;document.body.classList.toggle('ls',innerWidth>=innerHeight);check();if(!$('#game').hidden)fit()};
 row.onclick=e=>{const d=e.target.dataset.d;if(d)setDev(d)};
 onresize=layout;window.visualViewport?.addEventListener('resize',layout);
 const b0=begin;begin=()=>{b0();check();
@@ -1022,7 +1035,7 @@ const fitBox=(box,kids)=>{
   for(let i=0;i<8&&box.scrollHeight>box.clientHeight+1;i++){k*=Math.max(.8,box.clientHeight/box.scrollHeight)*.99;set()}
 };
 let wait;
-const run=()=>{cancelAnimationFrame(wait);wait=requestAnimationFrame(()=>{
+const run=()=>{if(typing())return;cancelAnimationFrame(wait);wait=requestAnimationFrame(()=>{
   const m=document.querySelector('#make'),l=document.querySelector('#lobby');
   fitBox(m,()=>[...m.children]);fitBox(l,()=>[...l.children]);
 })};
