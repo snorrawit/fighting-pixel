@@ -1098,7 +1098,7 @@ async function saves(first){
   if(first&&!slots.length&&!(S&&!meta))return create(0);
   show('<p>เซฟของ '+esc(ses.name)+'</p>'+[0,1,2].map(i=>{
     const s=slots.find(s=>s.slot==i);
-    return s?`<div class="row"><button class="g on" data-play="${i}">${i+1}. ${esc(s.data.name)} เลเวล ${+s.data.lv} <small>${CL[s.data.look?.cls]?.[0]||''}</small></button><button data-del="${i}">ลบ</button></div>`
+    return s?`<div class="row"><button class="g on" data-play="${i}">${i+1}. ${esc(s.data.name)} เลเวล ${+s.data.lv} <small style="margin-left:.4em">${CL[s.data.look?.cls]?.[0]||''}</small></button><button data-del="${i}">ลบ</button></div>`
     :`<button data-new="${i}">ช่อง ${i+1} ว่าง สร้างตัวละคร</button>`+(S&&!meta?`<button data-imp="${i}">ย้ายตัวละครเดิม (${esc(S.name)}) มาช่อง ${i+1}</button>`:'');
   }).join('')+'<button id="out">ออกจากระบบ</button>');
   box.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(+b.dataset.play));
